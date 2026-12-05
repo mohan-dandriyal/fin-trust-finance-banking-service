@@ -5,9 +5,8 @@ import {
   motion,
   AnimatePresence,
   useReducedMotion,
-  type Variants,
 } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { FooterData, HeaderData } from "@/types/template.type";
 import ActionButton from "./ActionButton";
@@ -17,51 +16,13 @@ import Container from "./Container";
 const navLinks = FooterData.quickLinks;
 const { homeUrl } = HeaderData;
 
-const menuVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    height: 0,
-  },
-  visible: {
-    opacity: 1,
-    height: "auto",
-    transition: {
-      duration: 0.4,
-      ease: [0.22, 1, 0.36, 1],
-      staggerChildren: 0.06,
-      delayChildren: 0.08,
-    },
-  },
-  exit: {
-    opacity: 0,
-    height: 0,
-    transition: {
-      duration: 0.3,
-      ease: "easeInOut",
-    },
-  },
-};
-
-const linkVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    x: -15,
-  },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.35,
-    },
-  },
-};
-
 export default function Header() {
   const { logo, logoAlt, contactInfo } = HeaderData;
 
   const [scrolled, setScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState(homeUrl);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuToggle = useRef<HTMLButtonElement>(null);
 
   const reduceMotion = useReducedMotion();
 
@@ -145,8 +106,9 @@ export default function Header() {
   // Close menu when pressing Escape
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && isMenuOpen) {
         setIsMenuOpen(false);
+        menuToggle.current?.focus();
       }
     };
 
@@ -155,7 +117,7 @@ export default function Header() {
     return () => {
       window.removeEventListener("keydown", handleEscape);
     };
-  }, []);
+  }, [isMenuOpen]);
 
   const handleNavClick = (url: string) => {
     setActiveTab(url);
@@ -168,7 +130,7 @@ export default function Header() {
         transition-shadow duration-300
         ${scrolled ? "shadow-md" : "shadow-sm"}`}
     >
-      <Container className="relative flex items-center justify-between">
+      <Container className="relative z-30 flex items-center justify-between">
         {/* ================================= */}
         {/* LOGO SECTION                      */}
         {/* ================================= */}
@@ -311,6 +273,7 @@ export default function Header() {
           {/* Mobile Toggle Button */}
 
           <motion.button
+            ref={menuToggle}
             type="button"
             aria-label={
               isMenuOpen ? HeaderData.closeMenuLabel : HeaderData.openMenuLabel
@@ -378,13 +341,13 @@ export default function Header() {
             aria-hidden="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={{ opacity: 0, pointerEvents: "none" }}
             transition={{
               duration: reduceMotion ? 0 : 0.3,
             }}
             onClick={() => setIsMenuOpen(false)}
             className="fixed inset-x-0 bottom-0
-              top-[70px] -z-10 bg-[#032D24]/40
+              top-[70px] z-10 bg-[#032D24]/40
               backdrop-blur-[2px]
               sm:top-[78px] xl:hidden"
           />
@@ -395,146 +358,130 @@ export default function Header() {
       {/* MOBILE NAVIGATION                 */}
       {/* ================================= */}
 
-      <AnimatePresence initial={false}>
-        {isMenuOpen && (
-          <motion.div
-            id="mobile-navigation"
-            variants={menuVariants}
-            initial={reduceMotion ? false : "hidden"}
-            animate="visible"
-            exit="exit"
-            transition={
-              reduceMotion ? { duration: 0 } : undefined
-            }
-            className="absolute left-0 right-0 top-full
-              z-20 overflow-hidden border-t
-              border-[#E1EAE3] bg-white
-              shadow-[0_15px_40px_rgba(4,61,48,0.12)]
-              xl:hidden"
+      <div
+        id="mobile-navigation"
+        hidden={!isMenuOpen}
+        className="absolute inset-x-0 top-full z-20 border-t border-[#E1EAE3]
+          bg-white shadow-[0_15px_40px_rgba(4,61,48,0.12)] xl:hidden"
+      >
+        <div
+          className="max-h-[calc(100dvh-70px)] sm:max-h-[calc(100dvh-78px)]
+            overflow-y-auto overscroll-contain px-4 py-5
+            sm:px-7 sm:py-6"
+        >
+          {/* Mobile Menu Heading */}
+
+          <div
+            className="mb-4 flex items-center gap-3 px-2"
           >
-            <div
-              className="max-h-[calc(100dvh-78px)]
-                overflow-y-auto px-4 py-5
-                sm:px-7 sm:py-6"
+            <span className="h-px w-7 bg-[#B79A52]" />
+
+            <span
+              className="text-[11px] font-semibold
+                uppercase tracking-[0.2em]
+                text-[#A68B46]"
             >
-              {/* Mobile Menu Heading */}
+              {HeaderData.mobileHeading}
+            </span>
+          </div>
 
-              <motion.div
-                variants={linkVariants}
-                className="mb-4 flex items-center gap-3 px-2"
-              >
-                <span className="h-px w-7 bg-[#B79A52]" />
+          {/* Mobile Menu Links */}
 
-                <span
-                  className="text-[11px] font-semibold
-                    uppercase tracking-[0.2em]
-                    text-[#A68B46]"
-                >
-                  {HeaderData.mobileHeading}
-                </span>
-              </motion.div>
+          <nav aria-label={HeaderData.mobileNavigationLabel}>
+            <ul className="space-y-1.5">
+              {navLinks.map((item) => {
+                const isActive =
+                  activeTab === item.url;
 
-              {/* Mobile Menu Links */}
+                return (
+                  <li
+                    key={item.id}
+                  >
+                    <a
+                      href={item.url}
+                      onClick={() =>
+                        handleNavClick(item.url)
+                      }
+                      aria-current={
+                        isActive
+                          ? "location"
+                          : undefined
+                      }
+                      className={`group relative isolate
+                        flex items-center
+                        justify-between gap-4
+                        overflow-hidden rounded-lg
+                        px-4 py-3.5 text-sm
+                        font-semibold
+                        transition-colors duration-300
+                        ${
+                          isActive
+                            ? "text-white"
+                            : "text-[#182620] hover:bg-[#EAF5EF] hover:text-[#008657]"
+                        }`}
+                    >
+                      {/* Animated Active Background */}
 
-              <nav aria-label={HeaderData.mobileNavigationLabel}>
-                <ul className="space-y-1.5">
-                  {navLinks.map((item) => {
-                    const isActive =
-                      activeTab === item.url;
-
-                    return (
-                      <motion.li
-                        key={item.id}
-                        variants={linkVariants}
-                      >
-                        <a
-                          href={item.url}
-                          onClick={() =>
-                            handleNavClick(item.url)
+                      {isActive && (
+                        <motion.span
+                          layoutId="mobile-active-nav"
+                          className="absolute inset-0
+                            -z-10 rounded-lg
+                            bg-[#043D30]"
+                          transition={
+                            reduceMotion
+                              ? { duration: 0 }
+                              : {
+                                  type: "spring",
+                                  stiffness: 350,
+                                  damping: 30,
+                                }
                           }
-                          aria-current={
+                        />
+                      )}
+
+                      <div className="flex items-center gap-4">
+
+                        <span>{item.label}</span>
+                      </div>
+
+                      <ArrowUpRight
+                        size={17}
+                        strokeWidth={1.7}
+                        className={`transition-transform
+                          duration-300
+                          motion-safe:group-hover:-translate-y-0.5
+                          motion-safe:group-hover:translate-x-0.5
+                          ${
                             isActive
-                              ? "location"
-                              : undefined
-                          }
-                          className={`group relative isolate
-                            flex items-center
-                            justify-between gap-4
-                            overflow-hidden rounded-lg
-                            px-4 py-3.5 text-sm
-                            font-semibold
-                            transition-colors duration-300
-                            ${
-                              isActive
-                                ? "text-white"
-                                : "text-[#182620] hover:bg-[#EAF5EF] hover:text-[#008657]"
-                            }`}
-                        >
-                          {/* Animated Active Background */}
+                              ? "text-[#D4B66B]"
+                              : "text-[#008657]"
+                          }`}
+                      />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-                          {isActive && (
-                            <motion.span
-                              layoutId="mobile-active-nav"
-                              className="absolute inset-0
-                                -z-10 rounded-lg
-                                bg-[#043D30]"
-                              transition={
-                                reduceMotion
-                                  ? { duration: 0 }
-                                  : {
-                                      type: "spring",
-                                      stiffness: 350,
-                                      damping: 30,
-                                    }
-                              }
-                            />
-                          )}
+          {/* Mobile Contact Information */}
 
-                          <div className="flex items-center gap-4">
-                           
-                            <span>{item.label}</span>
-                          </div>
-
-                          <ArrowUpRight
-                            size={17}
-                            strokeWidth={1.7}
-                            className={`transition-transform
-                              duration-300
-                              motion-safe:group-hover:-translate-y-0.5
-                              motion-safe:group-hover:translate-x-0.5
-                              ${
-                                isActive
-                                  ? "text-[#D4B66B]"
-                                  : "text-[#008657]"
-                              }`}
-                          />
-                        </a>
-                      </motion.li>
-                    );
-                  })}
-                </ul>
-              </nav>
-
-              {/* Mobile Contact Information */}
-
-              <motion.div
-                variants={linkVariants}
-                className="mt-6 border-t
-                  border-[#E1EAE3] pt-5"
-              >
-                <ActionButton
-                  href={contactInfo.phoneLink}
-                  ariaLabel={`${HeaderData.phoneLabel} ${contactInfo.phone}`}
-                  icon={Phone}
-                  className="w-full"
-                >
-                  {contactInfo.phone}
-                </ActionButton>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          <div
+            className="mt-6 border-t
+              border-[#E1EAE3] pt-5"
+          >
+            <ActionButton
+              href={contactInfo.phoneLink}
+              ariaLabel={`${HeaderData.phoneLabel} ${contactInfo.phone}`}
+              icon={Phone}
+              className="w-full"
+            >
+              {contactInfo.phone}
+            </ActionButton>
+          </div>
+        </div>
+      </div>
     </header>
   );
 }

@@ -1,7 +1,5 @@
 "use client";
 
-import ActionButton from "@/components/common/ActionButton";
-import SecondaryActionLink from "@/components/common/SecondaryActionLink";
 import SectionHeader from "@/components/common/SectionHeader";
 
 import Image from "next/image";
@@ -72,7 +70,6 @@ export default function WhyChooseUsSection() {
     image,
     features,
     stats,
-    buttons,
   } = WhatWeDoData;
 
   const reduceMotion = useReducedMotion();
@@ -177,26 +174,6 @@ export default function WhyChooseUsSection() {
                     {item.description}
                   </p>
                 </motion.article>
-              ))}
-            </motion.div>
-
-            {/* CTA BUTTONS */}
-
-            <motion.div
-              variants={itemVariants}
-              className="mt-8 flex flex-wrap
-                items-center gap-4"
-            >
-              {buttons.map((button) => (
-                button.url === "#contact" ? (
-                  <SecondaryActionLink key={button.id} href={button.url}>
-                    {button.text}
-                  </SecondaryActionLink>
-                ) : (
-                  <ActionButton key={button.id} href={button.url}>
-                    {button.text}
-                  </ActionButton>
-                )
               ))}
             </motion.div>
           </motion.div>

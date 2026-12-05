@@ -1,6 +1,5 @@
 "use client";
 
-import ActionButton from "@/components/common/ActionButton";
 import SectionHeader from "@/components/common/SectionHeader";
 
 import Image from "next/image";
@@ -11,15 +10,6 @@ import {
 } from "lucide-react";
 
 import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaYoutube,
-} from "react-icons/fa";
-
-import type { IconType } from "react-icons";
-
-import {
   motion,
   useReducedMotion,
   type Variants,
@@ -27,17 +17,7 @@ import {
 
 import Container from "@/components/common/Container";
 
-import {
-  AboutData,
-  FooterData,
-} from "@/types/template.type";
-
-const socialIcons: Record<string, IconType> = {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaYoutube,
-};
+import { AboutData } from "@/types/template.type";
 
 const containerVariants: Variants = {
   hidden: {},
@@ -75,10 +55,7 @@ export default function AboutSection() {
     imageSmall,
     features,
     supportCard,
-    button,
   } = AboutData;
-
-  const { socialLinks } = FooterData;
 
   const reduceMotion = useReducedMotion();
 
@@ -355,56 +332,6 @@ export default function AboutSection() {
               ))}
             </motion.div>
 
-            {/* CTA & Social Media */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-9 flex flex-wrap
-              items-center gap-5"
-            >
-              <ActionButton href={button.url}>{button.text}</ActionButton>
-
-              {/* Dynamic Social Icons */}
-              <div
-                className="flex flex-wrap
-                items-center gap-2.5"
-              >
-                {socialLinks.map((item) => {
-                  const Icon = socialIcons[item.icon];
-
-                  if (!Icon) return null;
-
-                  return (
-                    <motion.a
-                      key={item.id}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={item.label}
-                      whileHover={
-                        reduceMotion
-                          ? undefined
-                          : {
-                            y: -4,
-                            scale: 1.08,
-                          }
-                      }
-                      whileTap={
-                        reduceMotion
-                          ? undefined
-                          : { scale: 0.95 }
-                      }
-                      className="grid size-10
-                      place-items-center rounded-full
-                      bg-[#1C2B36] text-white
-                      transition-colors duration-300
-                      hover:bg-primary"
-                    >
-                      <Icon size={15} />
-                    </motion.a>
-                  );
-                })}
-              </div>
-            </motion.div>
           </motion.div>
         </div>
       </Container>

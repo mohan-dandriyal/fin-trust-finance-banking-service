@@ -10,7 +10,7 @@ export default function Container({
   fullWidth?: boolean;
 }) {
   return (
-    <div className={`mx-auto [--content-container-width:clamp(20rem,90vw,1280px)]
+    <div className={`mx-auto [--content-container-width:clamp(20rem,90vw,1366px)]
       ${fullWidth ? "w-full" : "max-w-[var(--content-container-width)]"} ${className}`}>
       {children}
     </div>
