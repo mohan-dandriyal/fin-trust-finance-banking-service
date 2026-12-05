@@ -7,8 +7,9 @@ import HeroSection from "@/components/sections/HeroSection";
 import ServicesSection from "@/components/sections/ServicesSection";
 import TestimonialsSection from "@/components/sections/Testimonials";
 import WhyChooseUsSection from "@/components/sections/WhyChoose";
+import { Suspense } from "react";
 
-export default function Home() {
+function Home() {
   return (
     <>
       <Header />
@@ -36,4 +37,13 @@ export default function Home() {
       <Footer />
     </>
   );
+}
+
+
+export default function HomePage() {
+return(
+  <Suspense>
+    <Home />
+  </Suspense>
+)
 }

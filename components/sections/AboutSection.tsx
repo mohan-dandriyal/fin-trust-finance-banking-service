@@ -39,13 +39,6 @@ const socialIcons: Record<string, IconType> = {
   FaYoutube,
 };
 
-const socialLabels: Record<string, string> = {
-  FaFacebookF: "Facebook",
-  FaInstagram: "Instagram",
-  FaLinkedinIn: "LinkedIn",
-  FaYoutube: "YouTube",
-};
-
 const containerVariants: Variants = {
   hidden: {},
   visible: {
@@ -162,7 +155,7 @@ export default function AboutSection() {
             >
               <Image
                 src={imageMain}
-                alt="Father and daughter laughing together on a sofa"
+                alt={AboutData.imageMainAlt}
                 fill
                 sizes="(max-width: 1024px) 90vw, 45vw"
                 className="object-cover object-center
@@ -204,7 +197,7 @@ export default function AboutSection() {
             >
               <Image
                 src={imageSmall}
-                alt="Mother and child reading a picture book by a window"
+                alt={AboutData.imageSmallAlt}
                 fill
                 sizes="(max-width: 640px) 45vw, 250px"
                 className="object-cover
@@ -386,10 +379,7 @@ export default function AboutSection() {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={
-                        socialLabels[item.icon] ||
-                        item.icon
-                      }
+                      aria-label={item.label}
                       whileHover={
                         reduceMotion
                           ? undefined

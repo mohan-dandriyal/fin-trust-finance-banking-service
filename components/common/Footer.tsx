@@ -19,20 +19,13 @@ import {
 } from "motion/react";
 
 import Container from "@/components/common/Container";
-import { FooterData } from "@/types/template.type";
+import { FooterData, HeaderData } from "@/types/template.type";
 
 const socialIcons: Record<string, IconType> = {
   FaFacebookF,
   FaInstagram,
   FaLinkedinIn,
   FaYoutube,
-};
-
-const socialLabels: Record<string, string> = {
-  FaFacebookF: "Facebook",
-  FaInstagram: "Instagram",
-  FaLinkedinIn: "LinkedIn",
-  FaYoutube: "YouTube",
 };
 
 const containerVariants: Variants = {
@@ -128,7 +121,7 @@ export default function Footer() {
 
           <motion.div variants={itemVariants}>
             <Brand
-              linkTo="#home"
+              linkTo={HeaderData.homeUrl}
               src={logoImage}
               alt={logoAlt}
               sizes="(min-width: 40rem) 260px, 220px"
@@ -152,7 +145,7 @@ export default function Footer() {
 
           <motion.nav
             variants={itemVariants}
-            aria-label="Footer navigation"
+            aria-label={FooterData.navigationLabel}
             className="mt-7"
           >
             <ul
@@ -203,9 +196,7 @@ export default function Footer() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={
-                    socialLabels[item.icon] || item.icon
-                  }
+                  aria-label={item.label}
                   whileHover={
                     reduceMotion
                       ? undefined
@@ -262,7 +253,7 @@ export default function Footer() {
               </span>
 
               <span className="block sm:inline">
-                Powered By{" "}
+                {copyrightCredit.prefix}{" "}
 
                 <a
                   href={copyrightCredit.url}

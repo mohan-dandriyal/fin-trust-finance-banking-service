@@ -21,7 +21,7 @@ import {
 } from "motion/react";
 
 import { useRef } from "react";
-import { HeroData } from "@/types/template.type";
+import { HeaderData, HeroData } from "@/types/template.type";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -59,6 +59,12 @@ export default function HeroSection() {
     title2,
     description,
     image1,
+    imageAlt,
+    servicesAction,
+    scrollAction,
+    trustTitle,
+    trustDescription,
+    imageCaption,
   } = HeroData;
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -318,8 +324,8 @@ export default function HeroSection() {
                 className="mt-7 flex flex-wrap
                   items-center gap-5 sm:gap-7"
               >
-                <ActionButton href="#services">Explore Services</ActionButton>
-                <SecondaryActionLink href="#contact" dark>Get a Quote</SecondaryActionLink>
+                <ActionButton href={servicesAction.url}>{servicesAction.label}</ActionButton>
+                <SecondaryActionLink href={HeaderData.contactButton.url} dark>{HeaderData.contactButton.text}</SecondaryActionLink>
               </motion.div>
 
               {/* ================================= */}
@@ -358,14 +364,14 @@ export default function HeroSection() {
                     className="text-sm font-semibold
                       text-white"
                   >
-                    Your Trusted Financial Partner
+                    {trustTitle}
                   </p>
 
                   <p
                     className="mt-1 text-xs
                       text-white/60 sm:text-sm"
                   >
-                    Protection. Security. Peace of mind.
+                    {trustDescription}
                   </p>
                 </div>
               </motion.div>
@@ -411,7 +417,7 @@ export default function HeroSection() {
             >
               <Image
                 src={image1}
-                alt="Smiling family sitting together on a sofa"
+                alt={imageAlt}
                 fill
                 preload
                 sizes="(min-width: 64rem) 45vw, 100vw"
@@ -485,7 +491,7 @@ export default function HeroSection() {
 
               <div>
                 <p className="text-xs text-white/70">
-                  Secure Your Tomorrow
+                  {imageCaption.title}
                 </p>
 
                 <p
@@ -493,7 +499,7 @@ export default function HeroSection() {
                     font-semibold text-white
                     sm:text-base"
                 >
-                  Financial Peace of Mind
+                  {imageCaption.description}
                 </p>
               </div>
             </div>
@@ -596,8 +602,8 @@ export default function HeroSection() {
       {/* ===================================== */}
 
       <motion.a
-        href="#about"
-        aria-label="Scroll to About Us"
+        href={scrollAction.url}
+        aria-label={scrollAction.label}
         initial={
           reduceMotion
             ? false

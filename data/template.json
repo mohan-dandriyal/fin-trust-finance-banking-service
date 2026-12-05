@@ -53,30 +53,43 @@
             {
               "id": "fs1",
               "icon": "FaFacebookF",
-              "url": "https://www.facebook.com"
+              "url": "https://www.facebook.com",
+              "label": "Facebook"
             },
             {
               "id": "fs2",
               "icon": "FaInstagram",
-              "url": "https://www.instagram.com"
+              "url": "https://www.instagram.com",
+              "label": "Instagram"
             },
             {
               "id": "fs3",
               "icon": "FaLinkedinIn",
-              "url": "https://www.linkedin.com"
+              "url": "https://www.linkedin.com",
+              "label": "LinkedIn"
             },
             {
               "id": "fs4",
               "icon": "FaYoutube",
-              "url": "https://www.youtube.com"
+              "url": "https://www.youtube.com",
+              "label": "YouTube"
             }
           ],
           "copyrightText": "Copyright © 2026 FinTrust. All Rights Reserved.",
           "copyrightCredit": {
             "label": "Lestow",
-            "url": "https://lestow.com/"
-          }
+            "url": "https://lestow.com/",
+            "prefix": "Powered By"
+          },
+          "navigationLabel": "Footer navigation"
         }
+      }
+    },
+    "site": {
+      "language": "en",
+      "metadata": {
+        "title": "FinTrust | Banking, Insurance & Investments",
+        "description": "Protect what matters most with personalized insurance, smart banking solutions, and financial services designed to support your goals."
       }
     }
   },
@@ -95,7 +108,14 @@
               "contactInfo": {
                 "phone": "+1 (000) 000 0000",
                 "phoneLink": "tel:+10000000000"
-              }
+              },
+              "homeUrl": "#home",
+              "navigationLabel": "Main navigation",
+              "mobileNavigationLabel": "Mobile navigation",
+              "openMenuLabel": "Open menu",
+              "closeMenuLabel": "Close menu",
+              "mobileHeading": "Explore FinTrust",
+              "phoneLabel": "Call FinTrust at"
             }
           }
         },
@@ -106,7 +126,22 @@
               "title1": "Secure Your Future",
               "title2": "With Confidence.",
               "description": "Protect what matters most with personalized insurance, smart banking solutions, and financial services designed to support your goals.",
-              "image1": "/other/hero_banner.webp"
+              "image1": "/other/hero_banner.webp",
+              "imageAlt": "Smiling family sitting together on a sofa",
+              "servicesAction": {
+                "url": "#services",
+                "label": "Explore Services"
+              },
+              "scrollAction": {
+                "url": "#about",
+                "label": "Scroll to About Us"
+              },
+              "trustTitle": "Your Trusted Financial Partner",
+              "trustDescription": "Protection. Security. Peace of mind.",
+              "imageCaption": {
+                "title": "Secure Your Tomorrow",
+                "description": "Financial Peace of Mind"
+              }
             }
           }
         },
@@ -162,7 +197,9 @@
               "button": {
                 "text": "Explore Our Services",
                 "url": "#services"
-              }
+              },
+              "imageMainAlt": "Father and daughter laughing together on a sofa",
+              "imageSmallAlt": "Mother and child reading a picture book by a window"
             }
           }
         },
@@ -270,7 +307,10 @@
                   "buttonText": "Read More",
                   "url": "#contact"
                 }
-              ]
+              ],
+              "exploreLabel": "Explore",
+              "previousLabel": "Previous service",
+              "nextLabel": "Next service"
             }
           }
         },
@@ -347,49 +387,8 @@
                   "text": "Get a Free Quote",
                   "url": "#contact"
                 }
-              ]
-            }
-          }
-        },
-        "Gallery": {
-          "variants": {
-            "WedBlissGallery2": {
-              "subtitle": "PORTFOLIO OF WONDER",
-              "title1": "Unforgettable",
-              "title2": "Memories",
-              "description": "A glimpse into the magical celebrations, heartfelt laughter, and timeless romances we have had the honor to orchestrate.",
-              "images": [
-                {
-                  "id": "gal1",
-                  "image": "/other/gallery_1.webp",
-                  "alt": "Luxury Wedding Mandap & Floral Arch"
-                },
-                {
-                  "id": "gal2",
-                  "image": "/other/gallery_2.webp",
-                  "alt": "Intimate Candlelit Dining Experience"
-                },
-                {
-                  "id": "gal3",
-                  "image": "/other/gallery_3.webp",
-                  "alt": "Bespoke Dessert & Champagne Table"
-                },
-                {
-                  "id": "gal4",
-                  "image": "/other/gallery_4.webp",
-                  "alt": "Grand Ballroom Ambient Production"
-                },
-                {
-                  "id": "gal5",
-                  "image": "/other/gallery_5.webp",
-                  "alt": "Whimsical Celebration Styling"
-                },
-                {
-                  "id": "gal6",
-                  "image": "/other/gallery_6.webp",
-                  "alt": "Romantic Fairy-lit Garden Soiree"
-                }
-              ]
+              ],
+              "imageAlt": "FinTrust professional financial advisor"
             }
           }
         },
@@ -449,7 +448,14 @@
                   "rating": 5,
                   "description": "I appreciated the clear explanations and dedicated assistance while exploring health insurance options. The team made it easier to understand coverage and choose according to my needs."
                 }
-              ]
+              ],
+              "previousLabel": "Previous testimonial",
+              "nextLabel": "Next testimonial",
+              "paginationLabel": "Testimonial pagination",
+              "showLabel": "Show testimonial {number}: {name}",
+              "ratingLabel": "{rating} out of {maximum} stars",
+              "maximumRating": 5,
+              "positionLabel": "Testimonial {current} of {total}"
             }
           }
         },
@@ -564,7 +570,10 @@
                   "question": "How can I contact your financial support team?",
                   "answer": "You can reach our support team through the contact section of our website to discuss your financial needs."
                 }
-              ]
+              ],
+              "supportText": "Our team is here to help you.",
+              "filterLabel": "Filter frequently asked questions",
+              "emptyText": "No questions available in this category."
             }
           }
         },
@@ -575,15 +584,17 @@
               "title1": "Let’s Build Your",
               "title2": "Future Together.",
               "description": "Expert guidance for every step of your financial journey.",
-              "image": "/other/about-office.webp",
-              "imageAlt": "A sunlit financial advisory office",
+              "image": "/other/contact-financial-services.webp",
+              "imageAlt": "Financial adviser meeting with clients at a desk with portfolio charts, a bank card, and an insurance folder",
               "formTitle": "Send Us a Message",
               "formDescription": "Fill out the form and our team will get in touch with you shortly.",
               "contactInfo": {
                 "label": "Call Us",
                 "phone": "+1 (000) 000 0000",
                 "email": "info@xyz.com",
-                "address": "123 Main St, New York, NY, USA"
+                "address": "123 Main St, New York, NY, USA",
+                "emailLabel": "Email Us",
+                "addressLabel": "Visit Our Office"
               },
               "fields": [
                 {
@@ -622,7 +633,8 @@
                   "icon": "MessageSquare"
                 }
               ],
-              "buttonText": "Send Message"
+              "buttonText": "Send Message",
+              "submitStatus": "Form validated. Message delivery is not connected yet."
             }
           }
         }
@@ -650,10 +662,6 @@
               {
                 "key": "WhatWeDo",
                 "component": "WedBlissWhatWeDo2"
-              },
-              {
-                "key": "Gallery",
-                "component": "WedBlissGallery2"
               },
               {
                 "key": "Testimonials",

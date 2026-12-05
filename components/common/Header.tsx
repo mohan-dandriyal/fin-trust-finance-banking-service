@@ -14,6 +14,7 @@ import ActionButton from "./ActionButton";
 import Brand from "./Brand";
 
 const navLinks = FooterData.quickLinks;
+const { homeUrl } = HeaderData;
 
 const menuVariants: Variants = {
   hidden: {
@@ -58,7 +59,7 @@ export default function Header() {
   const { logo, logoAlt, contactInfo } = HeaderData;
 
   const [scrolled, setScrolled] = useState(false);
-  const [activeTab, setActiveTab] = useState("#home");
+  const [activeTab, setActiveTab] = useState(homeUrl);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const reduceMotion = useReducedMotion();
@@ -86,7 +87,7 @@ export default function Header() {
               b.element!.getBoundingClientRect().top
           );
 
-        let current = "#home";
+        let current = homeUrl;
 
         sections.forEach(({ url, element }) => {
           if (element!.getBoundingClientRect().top <= 150) {
@@ -215,7 +216,7 @@ export default function Header() {
           />
 
           <Brand
-            linkTo="#home"
+            linkTo={homeUrl}
             src={logo}
             alt={logoAlt}
             preload
@@ -235,7 +236,7 @@ export default function Header() {
         {/* ================================= */}
 
         <nav
-          aria-label="Main navigation"
+          aria-label={HeaderData.navigationLabel}
           className="hidden items-center justify-center
             gap-x-5 xl:flex 2xl:gap-x-7"
         >
@@ -295,7 +296,7 @@ export default function Header() {
 
           <ActionButton
             href={contactInfo.phoneLink}
-            ariaLabel={`Call FinTrust at ${contactInfo.phone}`}
+            ariaLabel={`${HeaderData.phoneLabel} ${contactInfo.phone}`}
             icon={Phone}
             compact
             labelClassName="hidden whitespace-nowrap md:inline py-1.5"
@@ -308,7 +309,7 @@ export default function Header() {
           <motion.button
             type="button"
             aria-label={
-              isMenuOpen ? "Close menu" : "Open menu"
+              isMenuOpen ? HeaderData.closeMenuLabel : HeaderData.openMenuLabel
             }
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
@@ -425,13 +426,13 @@ export default function Header() {
                     uppercase tracking-[0.2em]
                     text-[#A68B46]"
                 >
-                  Explore FinTrust
+                  {HeaderData.mobileHeading}
                 </span>
               </motion.div>
 
               {/* Mobile Menu Links */}
 
-              <nav aria-label="Mobile navigation">
+              <nav aria-label={HeaderData.mobileNavigationLabel}>
                 <ul className="space-y-1.5">
                   {navLinks.map((item) => {
                     const isActive =
@@ -487,7 +488,6 @@ export default function Header() {
 
                           <div className="flex items-center gap-4">
                            
-
                             <span>{item.label}</span>
                           </div>
 
@@ -520,7 +520,7 @@ export default function Header() {
               >
                 <ActionButton
                   href={contactInfo.phoneLink}
-                  ariaLabel={`Call FinTrust at ${contactInfo.phone}`}
+                  ariaLabel={`${HeaderData.phoneLabel} ${contactInfo.phone}`}
                   icon={Phone}
                   className="w-full"
                 >

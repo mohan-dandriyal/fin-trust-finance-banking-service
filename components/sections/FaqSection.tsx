@@ -172,7 +172,7 @@ export default function FAQSection() {
               className="mt-4 text-xs font-medium
                 text-[#68756E]"
             >
-              Our team is here to help you.
+              {FaqData.supportText}
             </motion.p>
 
             <ActionButton href={button.url} className="mt-6" variants={itemVariants}>
@@ -200,7 +200,7 @@ export default function FAQSection() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.15 }}
               role="group"
-              aria-label="Filter frequently asked questions"
+              aria-label={FaqData.filterLabel}
               className="flex flex-wrap gap-2.5"
             >
               {categories.map((item) => {
@@ -462,8 +462,7 @@ export default function FAQSection() {
                         p-8 text-center text-sm
                         text-[#68756E]"
                     >
-                      No questions available in this
-                      category.
+                      {FaqData.emptyText}
                     </div>
                   )}
                 </motion.div>

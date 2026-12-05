@@ -26,7 +26,7 @@ export default function Brand({
         alt={alt}
         width={270}
         height={90}
-        sizes={sizes}
+        sizes={sizes?.replace(/\s+/g, " ").trim()}
         preload={preload}
         className={`h-auto object-contain ${imageClassName}`}
       />

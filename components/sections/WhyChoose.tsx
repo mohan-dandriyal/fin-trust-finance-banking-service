@@ -240,7 +240,7 @@ export default function WhyChooseUsSection() {
             >
               <Image
                 src={image}
-                alt="FinTrust professional financial advisor"
+                alt={WhatWeDoData.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className="object-cover object-center

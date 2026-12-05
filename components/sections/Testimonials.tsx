@@ -28,6 +28,12 @@ import "swiper/css/navigation";
 import Container from "@/components/common/Container";
 import { TestimonialData } from "@/types/template.type";
 
+function ratingLabel(rating: number) {
+  return TestimonialData.ratingLabel
+    .replace("{rating}", String(rating))
+    .replace("{maximum}", String(TestimonialData.maximumRating));
+}
+
 const containerVariants: Variants = {
   hidden: {},
   visible: {
@@ -212,7 +218,7 @@ export default function TestimonialsSection() {
 
         {/* Rating */}
         <div
-          aria-label={`${item.rating} out of 5 stars`}
+          aria-label={ratingLabel(item.rating)}
           className="flex shrink-0 items-center gap-1"
         >
           <Star
@@ -295,11 +301,11 @@ export default function TestimonialsSection() {
 
         {/* Star Ratings */}
         <div
-          aria-label={`${item.rating} out of 5 stars`}
+          aria-label={ratingLabel(item.rating)}
           className="mt-4 flex items-center gap-1"
         >
           {Array.from(
-            { length: 5 },
+            { length: TestimonialData.maximumRating },
             (_, index) => (
               <Star
                 key={index}
@@ -390,8 +396,8 @@ export default function TestimonialsSection() {
           modules={[A11y, Navigation]}
           a11y={{
             containerMessage: "Testimonials",
-            prevSlideMessage: "Previous testimonial",
-            nextSlideMessage: "Next testimonial",
+            prevSlideMessage: TestimonialData.previousLabel,
+            nextSlideMessage: TestimonialData.nextLabel,
           }}
           navigation
           slidesPerView={1}
@@ -500,7 +506,7 @@ export default function TestimonialsSection() {
               {/* Previous Button */}
               <motion.button
                 type="button"
-                aria-label="Previous testimonial"
+                aria-label={TestimonialData.previousLabel}
                 onClick={handlePrevious}
                 disabled={total <= 1}
                 whileHover={
@@ -528,14 +534,14 @@ export default function TestimonialsSection() {
               {total > 1 && (
                 <div
                   role="group"
-                  aria-label="Testimonial pagination"
+                  aria-label={TestimonialData.paginationLabel}
                   className="hidden flex-wrap items-center justify-center lg:flex"
                 >
                   {testimonials.map((item, index) => (
                     <button
                       key={item.id}
                       type="button"
-                      aria-label={`Show testimonial ${index + 1}: ${item.name}`}
+                      aria-label={TestimonialData.showLabel.replace("{number}", String(index + 1)).replace("{name}", item.name)}
                       aria-current={index === activeIndex ? "true" : undefined}
                       onClick={() => selectTestimonial(index)}
                       className="group grid size-6 cursor-pointer place-items-center
@@ -554,7 +560,7 @@ export default function TestimonialsSection() {
               {/* Next Button */}
               <motion.button
                 type="button"
-                aria-label="Next testimonial"
+                aria-label={TestimonialData.nextLabel}
                 onClick={handleNext}
                 disabled={total <= 1}
                 whileHover={
@@ -584,7 +590,9 @@ export default function TestimonialsSection() {
               aria-live="polite"
               className="sr-only"
             >
-              Testimonial {activeIndex + 1} of {total}
+              {TestimonialData.positionLabel
+                .replace("{current}", String(activeIndex + 1))
+                .replace("{total}", String(total))}
             </span>
           </motion.div>
 

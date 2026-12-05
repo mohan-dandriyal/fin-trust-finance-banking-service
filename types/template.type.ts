@@ -2,6 +2,8 @@
 
 import data from "@/data/template.json"
 
+export const SiteData = data.common.site;
+
 const templateData = data.categories.WedBliss.sections
 
 export const HeaderData = templateData.Header.variants.WedBlissHeader2;
@@ -13,7 +15,6 @@ export const AboutData = templateData.AboutUs.variants.WedBlissAboutUs2;
 export const ServicesData = templateData.Services.variants.WedBlissServices2;
 export const WhatWeDoData = templateData.WhatWeDo.variants.WedBlissWhatWeDo2;
 
-export const GalleryData = templateData.Gallery.variants.WedBlissGallery2;
 export const TestimonialData = templateData.Testimonials.variants.WedBlissTestimonials2;
 export const FaqData = templateData.FAQ.variants.WedBlissFAQ2;
 export const ContactData = templateData.Contact.variants.WedBlissContact2;
@@ -24,7 +25,6 @@ export type aboutDataType = typeof AboutData;
 export type ServicesDataType = typeof ServicesData;
 export type WhatWeDoDataType = typeof WhatWeDoData;
 
-export type GalleryDataType = typeof GalleryData;
 export type TestimonialDataType = typeof TestimonialData;
 export type FaqDataType = typeof FaqData;
 export type ContactDataType = typeof ContactData;

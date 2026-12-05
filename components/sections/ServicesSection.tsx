@@ -137,6 +137,7 @@ export default function ServicesSection() {
         >
           <Swiper
             modules={[A11y, Keyboard]}
+            a11y={{ prevSlideMessage: ServicesData.previousLabel, nextSlideMessage: ServicesData.nextLabel }}
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
               updateSlider(swiper);
@@ -281,7 +282,7 @@ export default function ServicesSection() {
                     {/* ===================== */}
                     <a
                       href={item.url}
-                      aria-label={`Explore ${item.title}`}
+                      aria-label={`${ServicesData.exploreLabel} ${item.title}`}
                       className="relative block aspect-[4/3] w-full
                       overflow-hidden rounded-[18px]
                       focus-visible:outline-2 focus-visible:-outline-offset-4
@@ -323,7 +324,7 @@ export default function ServicesSection() {
               {/* Previous */}
               <motion.button
                 type="button"
-                aria-label="Previous service"
+                aria-label={ServicesData.previousLabel}
                 onClick={() =>
                   swiperRef.current?.slidePrev()
                 }
@@ -353,7 +354,7 @@ export default function ServicesSection() {
               {/* Next */}
               <motion.button
                 type="button"
-                aria-label="Next service"
+                aria-label={ServicesData.nextLabel}
                 onClick={() =>
                   swiperRef.current?.slideNext()
                 }

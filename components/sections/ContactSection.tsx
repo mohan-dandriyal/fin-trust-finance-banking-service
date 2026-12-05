@@ -25,15 +25,15 @@ export default function ContactSection() {
 
   const contactMethods = [
     { label: contactInfo.label, value: contactInfo.phone, href: `tel:${contactInfo.phone.replace(/[^\d+]/g, "")}`, Icon: PhoneCall },
-    { label: "Email Us", value: contactInfo.email, href: `mailto:${contactInfo.email}`, Icon: Mail },
-    { label: "Visit Our Office", value: contactInfo.address, Icon: MapPin },
+    { label: contactInfo.emailLabel, value: contactInfo.email, href: `mailto:${contactInfo.email}`, Icon: Mail },
+    { label: contactInfo.addressLabel, value: contactInfo.address, Icon: MapPin },
   ];
 
   const [status, setStatus] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setStatus("Form validated. Message delivery is not connected yet.");
+    setStatus(ContactData.submitStatus);
   }
 
   return (
