@@ -1,0 +1,676 @@
+{
+  "common": {
+    "globalUI": {
+      "loadingText": "Loading WedBliss Experience...",
+      "notFoundText": "Page Not Found"
+    },
+    "Footer": {
+      "variants": {
+        "WedBlissFooter2": {
+          "logoImage": "/main logo/header-logo.png",
+          "logoAlt": "FinTrust Finance Banking & Insurance",
+          "brandTitle": "FinTrust",
+          "description": "Banking | Insurance | Investments",
+          "backgroundImage": "/other/footer-financial-services.webp",
+          "quickLinks": [
+            {
+              "id": "ql1",
+              "label": "Home",
+              "url": "#home"
+            },
+            {
+              "id": "ql2",
+              "label": "About Us",
+              "url": "#about"
+            },
+            {
+              "id": "ql3",
+              "label": "Services",
+              "url": "#services"
+            },
+            {
+              "id": "ql4",
+              "label": "Why Choose Us",
+              "url": "#why-choose-us"
+            },
+            {
+              "id": "ql5",
+              "label": "Testimonials",
+              "url": "#testimonials"
+            },
+            {
+              "id": "ql6",
+              "label": "FAQs",
+              "url": "#faq"
+            },
+            {
+              "id": "ql7",
+              "label": "Contact Us",
+              "url": "#contact"
+            }
+          ],
+          "socialLinks": [
+            {
+              "id": "fs1",
+              "icon": "FaFacebookF",
+              "url": "https://www.facebook.com"
+            },
+            {
+              "id": "fs2",
+              "icon": "FaInstagram",
+              "url": "https://www.instagram.com"
+            },
+            {
+              "id": "fs3",
+              "icon": "FaLinkedinIn",
+              "url": "https://www.linkedin.com"
+            },
+            {
+              "id": "fs4",
+              "icon": "FaYoutube",
+              "url": "https://www.youtube.com"
+            }
+          ],
+          "copyrightText": "Copyright © 2026 FinTrust. All Rights Reserved.",
+          "copyrightCredit": {
+            "label": "Lestow",
+            "url": "https://lestow.com/"
+          }
+        }
+      }
+    }
+  },
+  "categories": {
+    "WedBliss": {
+      "sections": {
+        "Header": {
+          "variants": {
+            "WedBlissHeader2": {
+              "logo": "/main logo/header-logo.png",
+              "logoAlt": "FinTrust Finance Banking & Insurance",
+              "contactButton": {
+                "text": "Get a Quote",
+                "url": "#contact"
+              },
+              "contactInfo": {
+                "phone": "+1 (000) 000 0000",
+                "phoneLink": "tel:+10000000000"
+              }
+            }
+          }
+        },
+        "Hero": {
+          "variants": {
+            "WedBlissHero2": {
+              "subtitle": "YOUR TRUSTED FINANCIAL PARTNER",
+              "title1": "Secure Your Future",
+              "title2": "With Confidence.",
+              "description": "Protect what matters most with personalized insurance, smart banking solutions, and financial services designed to support your goals.",
+              "image1": "/other/hero_banner.webp"
+            }
+          }
+        },
+        "AboutUs": {
+          "variants": {
+            "WedBlissAboutUs2": {
+              "subtitle": "ABOUT FINTRUST",
+              "title1": "We're Here to Help You",
+              "title2": "Build a Secure Future.",
+              "description1": "At FinTrust, we help individuals, families, and businesses explore smarter banking, financial planning, and reliable insurance solutions tailored to their unique needs.",
+              "description2": "Our personalized approach makes financial decisions simpler, helping you protect what matters most and plan for a more confident tomorrow.",
+              "stats": [
+                {
+                  "id": "s1",
+                  "number": "650",
+                  "suffix": "+",
+                  "text": "Clients Served",
+                  "icon": "FaUsers"
+                },
+                {
+                  "id": "s2",
+                  "number": "12",
+                  "suffix": "Years",
+                  "text": "Industry Experience",
+                  "icon": "FaRegCalendarAlt"
+                },
+                {
+                  "id": "s3",
+                  "number": "99",
+                  "suffix": "%",
+                  "text": "Client Satisfaction",
+                  "icon": "FaRegCheckCircle"
+                }
+              ],
+              "imageMain": "/other/about_big.webp",
+              "imageSmall": "/other/about_small.webp",
+              "features": [
+                {
+                  "id": "f1",
+                  "title": "Financial Expertise",
+                  "description": "Personalized financial guidance designed around your goals and long-term aspirations."
+                },
+                {
+                  "id": "f2",
+                  "title": "Reliable Protection",
+                  "description": "Explore comprehensive insurance solutions to protect your family, assets, and business."
+                }
+              ],
+              "supportCard": {
+                "title": "We're always here",
+                "subtitle": "to help you."
+              },
+              "button": {
+                "text": "Explore Our Services",
+                "url": "#services"
+              }
+            }
+          }
+        },
+        "Services": {
+          "variants": {
+            "WedBlissServices2": {
+              "subtitle": "OUR FINANCIAL SERVICES",
+              "title1": "Smart Solutions for",
+              "title2": "a Secure Future",
+              "description": "Discover personalized banking, financial, and insurance solutions designed to support every stage of your life.",
+              "services": [
+                {
+                  "id": "s1",
+                  "title": "Personal Banking",
+                  "description": "Simplify your everyday banking with convenient and personalized financial solutions.",
+                  "image": "/other/service-1.webp",
+                  "tags": [
+                    "Personal",
+                    "Banking"
+                  ],
+                  "buttonText": "Read More",
+                  "url": "#contact"
+                },
+                {
+                  "id": "s2",
+                  "title": "Life Insurance",
+                  "description": "Protect your loved ones and plan for their financial security.",
+                  "image": "/other/service-2.webp",
+                  "tags": [
+                    "Family",
+                    "Insurance"
+                  ],
+                  "buttonText": "Read More",
+                  "url": "#contact"
+                },
+                {
+                  "id": "s3",
+                  "title": "Investment Planning",
+                  "description": "Explore investment opportunities aligned with your long-term financial goals.",
+                  "image": "/other/service-3.webp",
+                  "tags": [
+                    "Growth",
+                    "Investment"
+                  ],
+                  "buttonText": "Read More",
+                  "url": "#contact"
+                },
+                {
+                  "id": "s4",
+                  "title": "Loans & Financing",
+                  "description": "Discover flexible financing options for your personal and business needs.",
+                  "image": "/other/service-4.webp",
+                  "tags": [
+                    "Loans",
+                    "Finance"
+                  ],
+                  "buttonText": "Read More",
+                  "url": "#contact"
+                },
+                {
+                  "id": "s5",
+                  "title": "Health Insurance",
+                  "description": "Explore healthcare coverage that supports you and your family.",
+                  "image": "/other/service-5.webp",
+                  "tags": [
+                    "Health",
+                    "Protection"
+                  ],
+                  "buttonText": "Read More",
+                  "url": "#contact"
+                },
+                {
+                  "id": "s6",
+                  "title": "Wealth Management",
+                  "description": "Build a personalized strategy for managing and growing your wealth.",
+                  "image": "/other/service-6.webp",
+                  "tags": [
+                    "Wealth",
+                    "Planning"
+                  ],
+                  "buttonText": "Read More",
+                  "url": "#contact"
+                },
+                {
+                  "id": "s7",
+                  "title": "Business Banking",
+                  "description": "Support your business ambitions with practical banking and financing solutions.",
+                  "image": "/other/service-7.webp",
+                  "tags": [
+                    "Business",
+                    "Banking"
+                  ],
+                  "buttonText": "Read More",
+                  "url": "#contact"
+                },
+                {
+                  "id": "s8",
+                  "title": "Retirement Planning",
+                  "description": "Prepare for your next chapter with thoughtful long-term financial planning.",
+                  "image": "/other/service-8.webp",
+                  "tags": [
+                    "Retirement",
+                    "Savings"
+                  ],
+                  "buttonText": "Read More",
+                  "url": "#contact"
+                }
+              ]
+            }
+          }
+        },
+        "WhatWeDo": {
+          "variants": {
+            "WedBlissWhatWeDo2": {
+              "subtitle": "Why Choose FinTrust?",
+              "title1": "A Partner For Your",
+              "title2": "Financial Future.",
+              "description": "Personalized financial solutions designed to protect your present and strengthen your future.",
+              "image": "/other/why_choose_us.webp",
+              "features": [
+                {
+                  "id": "w1",
+                  "icon": "Target",
+                  "title": "Personalized Strategy",
+                  "description": "A financial plan built around your goals."
+                },
+                {
+                  "id": "w2",
+                  "icon": "TrendingUp",
+                  "title": "Wealth Growth",
+                  "description": "Thoughtful strategies to grow and preserve your wealth."
+                },
+                {
+                  "id": "w3",
+                  "icon": "ShieldCheck",
+                  "title": "Risk Management",
+                  "description": "Keep your finances resilient through life's changes."
+                },
+                {
+                  "id": "w4",
+                  "icon": "Headset",
+                  "title": "Long-Term Support",
+                  "description": "A trusted partner for every stage of your financial journey."
+                },
+                {
+                  "id": "w5",
+                  "icon": "Wallet",
+                  "title": "Flexible Financing",
+                  "description": "Explore financing options tailored to your needs."
+                },
+                {
+                  "id": "w6",
+                  "icon": "BadgeCheck",
+                  "title": "Trusted Expertise",
+                  "description": "Professional guidance for informed financial decisions."
+                }
+              ],
+              "stats": [
+                {
+                  "id": "s1",
+                  "number": "Wealth",
+                  "suffix": "",
+                  "text": "Personalized Financial Planning",
+                  "icon": "TrendingUp"
+                },
+                {
+                  "id": "s2",
+                  "number": "Client",
+                  "suffix": " First",
+                  "text": "Dedicated Financial Support",
+                  "icon": "Users"
+                }
+              ],
+              "buttons": [
+                {
+                  "id": "b1",
+                  "text": "Explore Our Services",
+                  "url": "#services"
+                },
+                {
+                  "id": "b2",
+                  "text": "Get a Free Quote",
+                  "url": "#contact"
+                }
+              ]
+            }
+          }
+        },
+        "Gallery": {
+          "variants": {
+            "WedBlissGallery2": {
+              "subtitle": "PORTFOLIO OF WONDER",
+              "title1": "Unforgettable",
+              "title2": "Memories",
+              "description": "A glimpse into the magical celebrations, heartfelt laughter, and timeless romances we have had the honor to orchestrate.",
+              "images": [
+                {
+                  "id": "gal1",
+                  "image": "/other/gallery_1.webp",
+                  "alt": "Luxury Wedding Mandap & Floral Arch"
+                },
+                {
+                  "id": "gal2",
+                  "image": "/other/gallery_2.webp",
+                  "alt": "Intimate Candlelit Dining Experience"
+                },
+                {
+                  "id": "gal3",
+                  "image": "/other/gallery_3.webp",
+                  "alt": "Bespoke Dessert & Champagne Table"
+                },
+                {
+                  "id": "gal4",
+                  "image": "/other/gallery_4.webp",
+                  "alt": "Grand Ballroom Ambient Production"
+                },
+                {
+                  "id": "gal5",
+                  "image": "/other/gallery_5.webp",
+                  "alt": "Whimsical Celebration Styling"
+                },
+                {
+                  "id": "gal6",
+                  "image": "/other/gallery_6.webp",
+                  "alt": "Romantic Fairy-lit Garden Soiree"
+                }
+              ]
+            }
+          }
+        },
+        "Testimonials": {
+          "variants": {
+            "WedBlissTestimonials2": {
+              "subtitle": "CLIENT TESTIMONIALS",
+              "title1": "Trusted by People.",
+              "title2": "Driven by Relationships.",
+              "description": "Discover how FinTrust helps individuals, families, and businesses navigate their financial journey with confidence.",
+              "testimonials": [
+                {
+                  "id": "t1",
+                  "name": "Rahul Sharma",
+                  "designation": "Banking Client",
+                  "image": "/other/client-1.webp",
+                  "rating": 5,
+                  "description": "The FinTrust team made banking and financial planning much easier to understand. Their professional guidance and personalized approach helped me make more informed decisions about my financial future."
+                },
+                {
+                  "id": "t2",
+                  "name": "Priya Mehta",
+                  "designation": "Insurance Client",
+                  "image": "/other/client-2.webp",
+                  "rating": 5,
+                  "description": "FinTrust helped me understand the right insurance options for my family. Their team explained everything clearly and provided thoughtful guidance throughout the entire process."
+                },
+                {
+                  "id": "t3",
+                  "name": "Amit Verma",
+                  "designation": "Business Owner",
+                  "image": "/other/client-3.webp",
+                  "rating": 5,
+                  "description": "Their personalized approach helped me explore financing options for my business. I appreciated their transparent communication, attention to detail, and understanding of my business requirements."
+                },
+                {
+                  "id": "t4",
+                  "name": "Neha Kapoor",
+                  "designation": "Investment Client",
+                  "image": "/other/client-4.webp",
+                  "rating": 5,
+                  "description": "The team helped me understand different investment opportunities and develop a clearer financial plan. Their practical advice made the entire experience comfortable and straightforward."
+                },
+                {
+                  "id": "t5",
+                  "name": "Vikram Singh",
+                  "designation": "Financial Planning Client",
+                  "image": "/other/client-5.webp",
+                  "rating": 5,
+                  "description": "FinTrust took the time to understand my financial priorities and long-term goals. Their professional support helped me approach financial planning with greater clarity and confidence."
+                },
+                {
+                  "id": "t6",
+                  "name": "Anjali Gupta",
+                  "designation": "Health Insurance Client",
+                  "image": "/other/client-6.webp",
+                  "rating": 5,
+                  "description": "I appreciated the clear explanations and dedicated assistance while exploring health insurance options. The team made it easier to understand coverage and choose according to my needs."
+                }
+              ]
+            }
+          }
+        },
+        "FAQ": {
+          "variants": {
+            "WedBlissFAQ2": {
+              "subtitle": "FREQUENTLY ASKED QUESTIONS",
+              "title1": "Questions?",
+              "title2": "We're Here.",
+              "description": "Get quick answers to common questions about our banking, insurance and financial services.",
+              "images": [
+                {
+                  "id": "t1",
+                  "image": "/other/faq-support.webp",
+                  "alt": "Customer support adviser wearing a headset"
+                },
+                {
+                  "id": "t2",
+                  "image": "/other/why_choose_us.webp",
+                  "alt": "Financial adviser in a green blazer"
+                },
+                {
+                  "id": "t3",
+                  "image": "/other/about-advisor.webp",
+                  "alt": "Financial adviser meeting with clients"
+                }
+              ],
+              "button": {
+                "text": "Contact Us",
+                "url": "#contact"
+              },
+              "categories": [
+                {
+                  "id": "general",
+                  "label": "General",
+                  "icon": "LayoutGrid"
+                },
+                {
+                  "id": "banking",
+                  "label": "Banking",
+                  "icon": "Landmark"
+                },
+                {
+                  "id": "insurance",
+                  "label": "Insurance",
+                  "icon": "ShieldCheck"
+                },
+                {
+                  "id": "investments",
+                  "label": "Investments",
+                  "icon": "ChartNoAxesCombined"
+                }
+              ],
+              "faqs": [
+                {
+                  "id": "f1",
+                  "category": "banking",
+                  "question": "How do I open a savings account with FinTrust?",
+                  "answer": "Contact our team to explore available savings accounts, eligibility requirements, required documents and application procedures."
+                },
+                {
+                  "id": "f2",
+                  "category": "insurance",
+                  "question": "What types of insurance do you offer?",
+                  "answer": "Our team helps you explore life, health, vehicle and property insurance options based on your individual and family needs."
+                },
+                {
+                  "id": "f3",
+                  "category": "banking",
+                  "question": "How can I apply for a personal loan?",
+                  "answer": "Get in touch with our financial team to discuss available loan options, eligibility criteria, repayment terms and required documentation."
+                },
+                {
+                  "id": "f4",
+                  "category": "banking",
+                  "question": "Are my deposits secure with FinTrust?",
+                  "answer": "Deposit protection depends on the banking institution and applicable regulations. Our team can help you understand the relevant terms and protections."
+                },
+                {
+                  "id": "f5",
+                  "category": "insurance",
+                  "question": "How do I claim an insurance policy?",
+                  "answer": "Contact your insurance provider or our support team for assistance with the required documents and claims submission process."
+                },
+                {
+                  "id": "f6",
+                  "category": "investments",
+                  "question": "How can I start investing?",
+                  "answer": "Our team can help you explore investment opportunities based on your financial goals, investment horizon and risk tolerance."
+                },
+                {
+                  "id": "f7",
+                  "category": "investments",
+                  "question": "Can I get personalized investment advice?",
+                  "answer": "Contact our financial team to discuss available advisory services and investment planning options suited to your financial objectives."
+                },
+                {
+                  "id": "f8",
+                  "category": "insurance",
+                  "question": "Can I customize my insurance coverage?",
+                  "answer": "Available coverage options depend on the insurance provider and policy. Our team can help you compare suitable options."
+                },
+                {
+                  "id": "f9",
+                  "category": "investments",
+                  "question": "Do you provide retirement planning?",
+                  "answer": "Explore long-term financial planning strategies designed around your retirement goals, savings and future income requirements."
+                },
+                {
+                  "id": "f10",
+                  "category": "general",
+                  "question": "How can I contact your financial support team?",
+                  "answer": "You can reach our support team through the contact section of our website to discuss your financial needs."
+                }
+              ]
+            }
+          }
+        },
+        "Contact": {
+          "variants": {
+            "WedBlissContact2": {
+              "subtitle": "GET IN TOUCH",
+              "title1": "Let’s Build Your",
+              "title2": "Future Together.",
+              "description": "Expert guidance for every step of your financial journey.",
+              "image": "/other/about-office.webp",
+              "imageAlt": "A sunlit financial advisory office",
+              "formTitle": "Send Us a Message",
+              "formDescription": "Fill out the form and our team will get in touch with you shortly.",
+              "contactInfo": {
+                "label": "Call Us",
+                "phone": "+1 (000) 000 0000",
+                "email": "info@xyz.com",
+                "address": "123 Main St, New York, NY, USA"
+              },
+              "fields": [
+                {
+                  "id": "fullName",
+                  "label": "Full Name",
+                  "type": "text",
+                  "placeholder": "Enter your full name",
+                  "icon": "User"
+                },
+                {
+                  "id": "email",
+                  "label": "Email Address",
+                  "type": "email",
+                  "placeholder": "Enter your email address",
+                  "icon": "Mail"
+                },
+                {
+                  "id": "phone",
+                  "label": "Phone Number",
+                  "type": "tel",
+                  "placeholder": "Enter your phone number",
+                  "icon": "Phone"
+                },
+                {
+                  "id": "serviceInterest",
+                  "label": "Service Interest",
+                  "type": "select",
+                  "placeholder": "Select a service",
+                  "icon": "Layers"
+                },
+                {
+                  "id": "message",
+                  "label": "Your Message",
+                  "type": "textarea",
+                  "placeholder": "Tell us how we can help...",
+                  "icon": "MessageSquare"
+                }
+              ],
+              "buttonText": "Send Message"
+            }
+          }
+        }
+      },
+      "templateComponents": {
+        "shared": {
+          "Header": "WedBlissHeader2",
+          "Footer": "WedBlissFooter2"
+        },
+        "pages": {
+          "home": {
+            "components": [
+              {
+                "key": "HeroSection",
+                "component": "WedBlissHero2"
+              },
+              {
+                "key": "AboutUs",
+                "component": "WedBlissAboutUs2"
+              },
+              {
+                "key": "Services",
+                "component": "WedBlissServices2"
+              },
+              {
+                "key": "WhatWeDo",
+                "component": "WedBlissWhatWeDo2"
+              },
+              {
+                "key": "Gallery",
+                "component": "WedBlissGallery2"
+              },
+              {
+                "key": "Testimonials",
+                "component": "WedBlissTestimonials2"
+              },
+              {
+                "key": "FAQ",
+                "component": "WedBlissFAQ2"
+              },
+              {
+                "key": "Contact",
+                "component": "WedBlissContact2"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

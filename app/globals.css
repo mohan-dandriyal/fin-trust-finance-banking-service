@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #009f70;
+  --color-secondary: #80cf32;
+  --color-dark: #1c2b36;
+  --color-light: #f4f8f6;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: #ffffff;
+  color: #1c2b36;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+::selection {
+  background: #009f70;
+  color: #ffffff;
+}
+
+.testimonial-mobile-carousel.swiper {
+  --swiper-theme-color: #04583d;
+  padding-bottom: 60px;
+}
+
+.testimonial-mobile-carousel .swiper-button-prev,
+.testimonial-mobile-carousel .swiper-button-next {
+  top: auto;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  margin-top: 0;
+  border: 1px solid #dce5df;
+  border-radius: 50%;
+  background: white;
+}
+
+.testimonial-mobile-carousel .swiper-navigation-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.services-carousel.swiper {
+  --swiper-theme-color: #04583d;
+  --swiper-pagination-bottom: 16px;
+  padding-bottom: 60px;
+}
+
+.services-carousel .swiper-slide {
+  height: auto;
+}
+
+.services-carousel .swiper-button-prev,
+.services-carousel .swiper-button-next {
+  top: auto;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  margin-top: 0;
+  border: 1px solid #cddfd4;
+  border-radius: 50%;
+  background: white;
+}
+
+.services-carousel .swiper-navigation-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.services-carousel .swiper-button-prev:focus-visible,
+.services-carousel .swiper-button-next:focus-visible,
+.services-carousel .swiper-pagination-bullet:focus-visible {
+  outline: 2px solid #04583d;
+  outline-offset: 2px;
+}
+
+@media (width < 640px) {
+  html {
+    scroll-padding-top: 132px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
