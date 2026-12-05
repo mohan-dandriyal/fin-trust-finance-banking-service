@@ -93,14 +93,13 @@ export default function HeroSection() {
       ref={sectionRef}
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden
+      className="@container relative isolate overflow-hidden
         bg-dark text-white"
     >
       <Container
-        fullWidth
         className="relative grid
           lg:min-h-[620px]
-          lg:grid-cols-[55%_45%]
+          lg:grid-cols-[minmax(0,55%)_minmax(0,45%)]
           xl:min-h-[700px]"
       >
         {/* ===================================== */}
@@ -108,45 +107,9 @@ export default function HeroSection() {
         {/* ===================================== */}
 
         <div
-          className="relative flex items-center
-            overflow-hidden px-6 py-16
-            sm:px-12 sm:py-20
-            lg:px-16 xl:px-24 xl:py-24"
+          className="relative flex min-w-0 items-center
+            overflow-hidden py-16 sm:py-20 lg:pr-10 xl:py-24 xl:pr-14"
         >
-          {/* Background Gradient */}
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute
-              inset-0 bg-linear-to-br
-              from-primary/10 via-transparent
-              to-black/20"
-          />
-
-          {/* Animated Background Glow */}
-
-          <motion.div
-            aria-hidden="true"
-            animate={
-              reduceMotion
-                ? undefined
-                : {
-                    x: [0, 45, 0],
-                    y: [0, -35, 0],
-                    opacity: [0.12, 0.24, 0.12],
-                  }
-            }
-            transition={{
-              duration: 9,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="pointer-events-none absolute
-              -left-40 -top-40 size-[450px]
-              rounded-full bg-primary/20
-              blur-[110px]"
-          />
-
           {/* Animated Dot Pattern */}
 
           <motion.div
@@ -250,7 +213,7 @@ export default function HeroSection() {
               opacity: reduceMotion ? 1 : contentOpacity,
             }}
             className="relative z-10 w-full
-              max-w-[650px]"
+              max-w-[650px] lg:ps-8"
           >
             <motion.div
               variants={
@@ -384,9 +347,9 @@ export default function HeroSection() {
         {/* ===================================== */}
 
         <div
-          className="relative min-h-[320px]
-            overflow-hidden sm:min-h-[450px]
-            lg:min-h-full"
+          className="relative min-h-[320px] min-w-0 overflow-hidden
+            [--image-bleed:min(0px,calc((var(--content-container-width)_-_100cqw)/2))]
+            mx-[var(--image-bleed)] sm:min-h-[450px] lg:ml-0 lg:min-h-full"
         >
           {/* Cinematic Image Reveal */}
 
@@ -505,97 +468,97 @@ export default function HeroSection() {
             </div>
           </motion.div>
         </div>
-      </Container>
 
-      {/* ===================================== */}
-      {/* CENTER ANIMATED SHIELD                */}
-      {/* ===================================== */}
+        {/* ===================================== */}
+        {/* CENTER ANIMATED SHIELD                */}
+        {/* ===================================== */}
 
-      <div
-        aria-hidden="true"
-        className="absolute left-[55%] top-1/2
-          z-20 hidden -translate-x-1/2
-          -translate-y-1/2 lg:block"
-      >
-        <motion.div
-          initial={
-            reduceMotion
-              ? false
-              : {
-                  scale: 0,
-                  opacity: 0,
-                  rotate: -30,
-                }
-          }
-          animate={{
-            scale: 1,
-            opacity: 1,
-            rotate: 0,
-          }}
-          transition={{
-            duration: reduceMotion ? 0 : 0.8,
-            delay: reduceMotion ? 0 : 0.9,
-            ease,
-          }}
-          className="relative grid size-[82px]
-            place-items-center"
+        <div
+          aria-hidden="true"
+          className="absolute left-[55%] top-1/2
+            z-20 hidden -translate-x-1/2
+            -translate-y-1/2 lg:block"
         >
-          {/* Pulse Ring One */}
-
-          {!reduceMotion && (
-            <>
-              <motion.span
-                animate={{
-                  scale: [1, 1.8],
-                  opacity: [0.5, 0],
-                }}
-                transition={{
-                  duration: 2.8,
-                  repeat: Infinity,
-                  ease: "easeOut",
-                }}
-                className="absolute inset-0
-                  rounded-full border-2
-                  border-primary"
-              />
-
-              {/* Pulse Ring Two */}
-
-              <motion.span
-                animate={{
-                  scale: [1, 1.8],
-                  opacity: [0.4, 0],
-                }}
-                transition={{
-                  duration: 2.8,
-                  delay: 1.4,
-                  repeat: Infinity,
-                  ease: "easeOut",
-                }}
-                className="absolute inset-0
-                  rounded-full border-2
-                  border-white/60"
-              />
-            </>
-          )}
-
-          {/* Center Icon */}
-
-          <div
+          <motion.div
+            initial={
+              reduceMotion
+                ? false
+                : {
+                    scale: 0,
+                    opacity: 0,
+                    rotate: -30,
+                  }
+            }
+            animate={{
+              scale: 1,
+              opacity: 1,
+              rotate: 0,
+            }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.8,
+              delay: reduceMotion ? 0 : 0.9,
+              ease,
+            }}
             className="relative grid size-[82px]
-              place-items-center rounded-full
-              border-[8px] border-white/20
-              bg-white bg-clip-padding
-              text-primary
-              shadow-[0_10px_40px_rgba(0,0,0,0.25)]"
+              place-items-center"
           >
-            <ShieldCheck
-              size={34}
-              strokeWidth={1.8}
-            />
-          </div>
-        </motion.div>
-      </div>
+            {/* Pulse Ring One */}
+
+            {!reduceMotion && (
+              <>
+                <motion.span
+                  animate={{
+                    scale: [1, 1.8],
+                    opacity: [0.5, 0],
+                  }}
+                  transition={{
+                    duration: 2.8,
+                    repeat: Infinity,
+                    ease: "easeOut",
+                  }}
+                  className="absolute inset-0
+                    rounded-full border-2
+                    border-primary"
+                />
+
+                {/* Pulse Ring Two */}
+
+                <motion.span
+                  animate={{
+                    scale: [1, 1.8],
+                    opacity: [0.4, 0],
+                  }}
+                  transition={{
+                    duration: 2.8,
+                    delay: 1.4,
+                    repeat: Infinity,
+                    ease: "easeOut",
+                  }}
+                  className="absolute inset-0
+                    rounded-full border-2
+                    border-white/60"
+                />
+              </>
+            )}
+
+            {/* Center Icon */}
+
+            <div
+              className="relative grid size-[82px]
+                place-items-center rounded-full
+                border-[8px] border-white/20
+                bg-white bg-clip-padding
+                text-primary
+                shadow-[0_10px_40px_rgba(0,0,0,0.25)]"
+            >
+              <ShieldCheck
+                size={34}
+                strokeWidth={1.8}
+              />
+            </div>
+          </motion.div>
+        </div>
+      </Container>
 
       {/* ===================================== */}
       {/* SCROLL DOWN INDICATOR                 */}

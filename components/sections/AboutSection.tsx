@@ -86,7 +86,7 @@ export default function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="relative isolate overflow-hidden
+      className="relative isolate overflow-hidden mt-10
       bg-white"
     >
       <Container>

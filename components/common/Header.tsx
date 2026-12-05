@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import { FooterData, HeaderData } from "@/types/template.type";
 import ActionButton from "./ActionButton";
 import Brand from "./Brand";
+import Container from "./Container";
 
 const navLinks = FooterData.quickLinks;
 const { homeUrl } = HeaderData;
@@ -167,10 +168,7 @@ export default function Header() {
         transition-shadow duration-300
         ${scrolled ? "shadow-md" : "shadow-sm"}`}
     >
-      <div
-        className="relative mx-auto flex max-w-[1920px]
-          items-center justify-between"
-      >
+      <Container className="relative flex items-center justify-between">
         {/* ================================= */}
         {/* LOGO SECTION                      */}
         {/* ================================= */}
@@ -181,6 +179,13 @@ export default function Header() {
             sm:w-[250px] xl:h-[88px]
             xl:w-[290px] 2xl:w-[330px]"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-full
+              w-[max(0px,calc((100vw_-_var(--content-container-width))/2))]
+              bg-[#054436]"
+          />
+
           {/* Gold Border Shape */}
 
           <div
@@ -289,8 +294,7 @@ export default function Header() {
         {/* ================================= */}
 
         <div
-          className="flex shrink-0 items-center
-            gap-2 pr-3 sm:gap-3 sm:pr-6"
+          className="flex shrink-0 items-center gap-2 sm:gap-3"
         >
           {/* Contact Button */}
 
@@ -362,7 +366,7 @@ export default function Header() {
             </AnimatePresence>
           </motion.button>
         </div>
-      </div>
+      </Container>
 
       {/* ================================= */}
       {/* MOBILE BACKDROP                   */}
